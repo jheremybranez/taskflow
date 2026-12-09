@@ -1,42 +1,50 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <link rel="stylesheet" href="styles.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TaskFlow</title>
+  <!-- Tailwind CSS (se carga desde internet) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- CSS propio solo para las tareas de la lista -->
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header>
-    <h1>TaskFlow ✅</h1>
-    <p>Organiza tus tareas fácil y rápido.</p>
+<body class="bg-gray-100 text-gray-800 px-4 py-6">
+
+  <header class="text-center mb-6">
+    <h1 class="text-3xl font-bold">TaskFlow ✅</h1>
+    <p class="text-gray-500 mt-1">Organiza tus tareas fácil y rápido.</p>
   </header>
 
-  <main>
+  <main class="max-w-xl mx-auto flex flex-col gap-5">
+
     <!-- Formulario para añadir tareas -->
-    <form id="form-tarea">
-      <label for="input-tarea">Nueva tarea</label>
-      <input type="text" id="input-tarea" placeholder="¿Qué tienes que hacer?" required>
-      <button type="submit">Añadir</button>
+    <form id="form-tarea" class="bg-white p-5 rounded-xl shadow-md flex flex-wrap gap-2.5">
+      <label for="input-tarea" class="basis-full font-semibold text-sm text-gray-500">Nueva tarea</label>
+      <input type="text" id="input-tarea" placeholder="¿Qué tienes que hacer?" required
+        class="flex-1 min-w-0 px-3.5 py-3 border-2 border-gray-200 rounded-lg text-base outline-none focus:border-indigo-500 transition-colors">
+      <button type="submit"
+        class="px-5 py-3 bg-indigo-500 text-white rounded-lg font-semibold hover:bg-indigo-600 transition-colors">Añadir</button>
     </form>
 
     <!-- Filtros -->
-    <div class="filtros">
-      <button data-filtro="todas">Todas</button>
-      <button data-filtro="pendientes">Pendientes</button>
-      <button data-filtro="completadas">Completadas</button>
+    <div class="filtros flex gap-2.5 justify-center">
+      <button data-filtro="todas" class="px-4 py-2 bg-white border-2 border-gray-200 rounded-full text-sm hover:border-indigo-500 transition-colors">Todas</button>
+      <button data-filtro="pendientes" class="px-4 py-2 bg-white border-2 border-gray-200 rounded-full text-sm hover:border-indigo-500 transition-colors">Pendientes</button>
+      <button data-filtro="completadas" class="px-4 py-2 bg-white border-2 border-gray-200 rounded-full text-sm hover:border-indigo-500 transition-colors">Completadas</button>
     </div>
 
-    <!-- Lista de tareas (se llenará con JavaScript) -->
-    <ul id="lista-tareas"></ul>
+    <!-- Lista de tareas (se llena con JavaScript) -->
+    <ul id="lista-tareas" class="flex flex-col gap-2.5"></ul>
 
     <!-- Panel de estadísticas -->
-    <aside class="stats">
-      <h2>Estadísticas</h2>
-      <p>Total: <span id="stat-total">0</span></p>
-      <p>Pendientes: <span id="stat-pendientes">0</span></p>
-      <p>Completadas: <span id="stat-completadas">0</span></p>
+    <aside class="stats bg-white p-5 rounded-xl shadow-md">
+      <h2 class="text-lg font-bold mb-2.5">Estadísticas</h2>
+      <p class="text-gray-500">Total: <span id="stat-total" class="font-bold text-indigo-500">0</span></p>
+      <p class="text-gray-500">Pendientes: <span id="stat-pendientes" class="font-bold text-indigo-500">0</span></p>
+      <p class="text-gray-500">Completadas: <span id="stat-completadas" class="font-bold text-indigo-500">0</span></p>
     </aside>
+
   </main>
 
   <script src="script.js"></script>

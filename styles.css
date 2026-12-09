@@ -1,101 +1,19 @@
-/* ===== Variables de color (se reutilizan en todo el archivo) ===== */
+/* ===== Colores que todavía usamos ===== */
 :root{
-  --color-fondo:#f3f4f6;
   --color-primario:#6366f1;
-  --color-primario-oscuro:#4f46e5;
-  --color-texto:#1f2937;
   --color-suave:#6b7280;
   --color-tarjeta:#ffffff;
-  --color-borde:#e5e7eb;
   --sombra:0 4px 14px rgba(0,0,0,.08);
-  --radio:12px;
 }
 
-/* ===== Reset básico ===== */
-*{ margin:0; padding:0; box-sizing:border-box; }
-
-body{
-  font-family:"Segoe UI", system-ui, -apple-system, sans-serif;
-  background:var(--color-fondo);
-  color:var(--color-texto);
-  line-height:1.5;
-  padding:24px 16px;
-}
-
-/* ===== Cabecera ===== */
-header{ text-align:center; margin-bottom:24px; }
-header h1{ font-size:2rem; }
-header p{ color:var(--color-suave); margin-top:4px; }
-
-/* ===== Contenedor principal ===== */
-main{
-  max-width:560px;
-  margin:0 auto;
-  display:flex;
-  flex-direction:column;
-  gap:20px;
-}
-
-/* ===== Formulario ===== */
-#form-tarea{
-  background:var(--color-tarjeta);
-  padding:20px;
-  border-radius:var(--radio);
-  box-shadow:var(--sombra);
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-#form-tarea label{
-  flex-basis:100%;
-  font-weight:600;
-  font-size:.9rem;
-  color:var(--color-suave);
-}
-#input-tarea{
-  flex:1;
-  min-width:0;
-  padding:12px 14px;
-  border:2px solid var(--color-borde);
-  border-radius:8px;
-  font-size:1rem;
-  outline:none;
-  transition:border-color .2s;
-}
-#input-tarea:focus{ border-color:var(--color-primario); }
-#form-tarea button{
-  padding:12px 20px;
-  background:var(--color-primario);
-  color:#fff;
-  border:none;
-  border-radius:8px;
-  font-size:1rem;
-  font-weight:600;
-  cursor:pointer;
-  transition:background .2s;
-}
-#form-tarea button:hover{ background:var(--color-primario-oscuro); }
-
-/* ===== Filtros ===== */
-.filtros{ display:flex; gap:10px; justify-content:center; }
-.filtros button{
-  padding:8px 16px;
-  background:var(--color-tarjeta);
-  border:2px solid var(--color-borde);
-  border-radius:20px;
-  font-size:.9rem;
-  cursor:pointer;
-  transition:all .2s;
-}
-.filtros button:hover{ border-color:var(--color-primario); }
+/* ===== Filtro activo (lo añade el JavaScript al pulsar) ===== */
 .filtros button.activo{
   background:var(--color-primario);
   color:#fff;
   border-color:var(--color-primario);
 }
 
-/* ===== Lista de tareas ===== */
-#lista-tareas{ list-style:none; display:flex; flex-direction:column; gap:10px; }
+/* ===== Tareas de la lista (las crea el JavaScript) ===== */
 #lista-tareas li{
   background:var(--color-tarjeta);
   padding:14px 16px;
@@ -106,36 +24,16 @@ main{
   align-items:center;
   gap:10px;
   cursor:pointer;
-  transition:transform .1s;
 }
-#lista-tareas li:hover{ transform:translateX(3px); }
 #lista-tareas li button{
   background:transparent;
   border:none;
   font-size:1.1rem;
   cursor:pointer;
-  text-decoration:none;
   padding:4px;
 }
 
-/* ===== Estadísticas ===== */
-.stats{
-  background:var(--color-tarjeta);
-  padding:20px;
-  border-radius:var(--radio);
-  box-shadow:var(--sombra);
-}
-.stats h2{ font-size:1.1rem; margin-bottom:10px; }
-.stats p{ color:var(--color-suave); }
-.stats span{ font-weight:700; color:var(--color-primario); }
-
-/* ===== Responsive (móvil) ===== */
-@media (max-width:480px){
-  header h1{ font-size:1.6rem; }
-  #form-tarea button{ flex:1; }
-}
-
-/* ===== Tarea completada: solo se tacha el texto, no la papelera ===== */
+/* ===== Tarea completada: tacha solo el texto ===== */
 #lista-tareas li.completada .texto{
   text-decoration:line-through;
   color:var(--color-suave);
