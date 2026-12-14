@@ -52,6 +52,14 @@ form.addEventListener('submit', function(e){
   e.preventDefault();
   const texto = input.value.trim();
   if(texto === '') return;   // Validación: no añadir tareas vacías
+
+  // NUEVO: evitar tareas duplicadas
+  const yaExiste = tareas.some(t => t.texto.toLowerCase() === texto.toLowerCase());
+  if(yaExiste){
+    alert('⚠️ Esa tarea ya existe.');
+    return;
+  }
+
   crearTarea(texto);
   input.value = '';
 });
