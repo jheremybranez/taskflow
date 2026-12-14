@@ -34,7 +34,20 @@
 }
 
 /* ===== Tarea completada: tacha solo el texto ===== */
+/* ===== Tarea completada: estilo brutal ===== */
+#lista-tareas li.completada{
+  background: #f0fdf4;                /* fondo verde suave */
+  border-left: 4px solid #22c55e;    /* barra verde a la izquierda */
+  opacity: 0.9;
+}
 #lista-tareas li.completada .texto{
-  text-decoration:line-through;
-  color:var(--color-suave);
+  text-decoration: line-through;
+  text-decoration-color: #22c55e;    /* línea de tachado verde */
+  text-decoration-thickness: 2px;    /* línea más gruesa */
+  color: var(--color-suave);
+}
+#lista-tareas li.completada .texto::before{
+  content: "✓ ";                      /* check verde delante */
+  color: #22c55e;
+  font-weight: bold;
 }
