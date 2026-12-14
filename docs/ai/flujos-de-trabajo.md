@@ -28,3 +28,13 @@ Con **Ctrl + I** probé el Composer, que permite pedir cambios en **varios archi
 ## Mejora de productividad
 
 Cursor me ahorró tiempo porque no tenía que ir y venir entre el navegador (ChatGPT) y el editor: la IA está dentro del propio editor y entiende mi proyecto. Esto hace que programar y corregir sea más rápido.
+
+
+## Servidor MCP (Model Context Protocol)
+
+Configuré un servidor MCP de sistema de archivos. La configuración está en `.cursor/mcp.json`:
+- Usa el servidor oficial `@modelcontextprotocol/server-filesystem`.
+- Se ejecuta con `npx` (Node.js).
+- Da acceso de lectura a la carpeta del proyecto TaskFlow.
+
+Esto permite hacer consultas sobre los archivos del proyecto desde la IA.
